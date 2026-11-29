@@ -13,11 +13,13 @@ var current_order = null
 ## the Customer appear and wait and orders their drinks
 func _ready():
 	sprite.play("Idle")
+	print("Customer Entered!")
 	recieve_zone.body_entered.connect(_on_coffee_recieved)
 	
 
 ## function on the customer gave an order
 func give_order():
+	print("Customer is Ordered and is waiting")
 	$"Customer Patience Bar/ProgressBar".visible = true
 	current_order = GameManager._get_random_order()
 	order_label.text = "I would like a " + current_order["name"] + " please!"
@@ -39,6 +41,8 @@ func _on_coffee_recieved(body):
 	print("Body: " + body.name)
 	print("Order: "+ current_order["name"])
 	if body.is_in_group(current_order["name"]):
+		print("Order Recieved Congrats")
+		
 		timer_active = false
 		body.queue_free()
 		order_bubble.visible = false
@@ -92,9 +96,16 @@ func _process(delta):
 		current_patience -= delta
 		patience_bar.value = (current_patience / patience_time)* 100
 		if current_patience <= patience_time * 0.5:
+			
 			patience_bar.modulate = Color.YELLOW
 		if current_patience <= patience_time * 0.25:
+			
 			patience_bar.modulate = Color.RED
+			
+		if current_patience <= patience_time:
+			print("customer is losing their patience")
+		if current_patience <= patience_time:
+			print("customer is about to leave and angry")
 
 	if current_patience <= 0:
 		timer_active = false
