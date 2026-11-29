@@ -102,13 +102,11 @@ func _process(delta):
 			
 			patience_bar.modulate = Color.RED
 			
-		if current_patience <= patience_time:
-			print("customer is losing their patience")
-		if current_patience <= patience_time:
-			print("customer is about to leave and angry")
+		
 
 	if current_patience <= 0:
 		timer_active = false
+		
 		customer_left_angry()
 
 @onready var patience_bar =$"Customer Patience Bar/ProgressBar"
