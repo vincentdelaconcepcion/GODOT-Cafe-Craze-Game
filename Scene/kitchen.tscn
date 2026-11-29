@@ -2,9 +2,30 @@
 
 [ext_resource type="Script" uid="uid://dnc4kaxb6cu86" path="res://Scene/kitchen.gd" id="1_kvkkj"]
 [ext_resource type="PackedScene" uid="uid://b8iiuurgvlkiu" path="res://Scene/Table.tscn" id="2_pxkme"]
+[ext_resource type="PackedScene" uid="uid://r02c0eytq4su" path="res://Scene/Coffee.tscn" id="3_tofgb"]
+[ext_resource type="PackedScene" uid="uid://dxii5n1m2wshc" path="res://Scene/Latte.tscn" id="4_s45xx"]
+[ext_resource type="PackedScene" uid="uid://cmxve23sfpi8j" path="res://Scene/Tea.tscn" id="5_11u0p"]
 
 [node name="Kitchen" type="Node2D" unique_id=1229063212]
 script = ExtResource("1_kvkkj")
 
 [node name="StaticBody2D" parent="." unique_id=1970668246 instance=ExtResource("2_pxkme")]
 position = Vector2(558, 640)
+
+[node name="RigidBody2D" parent="." unique_id=1982887509 instance=ExtResource("3_tofgb")]
+position = Vector2(314, 483)
+
+[node name="latte" parent="." unique_id=501562965 instance=ExtResource("4_s45xx")]
+position = Vector2(91, 511)
+
+[node name="RigidBody2D2" parent="." unique_id=1548458685 instance=ExtResource("5_11u0p")]
+position = Vector2(163, 434)
+
+[node name="RigidBody2D3" parent="." unique_id=666819736 instance=ExtResource("3_tofgb")]
+position = Vector2(320, 330)
+
+[node name="latte2" parent="." unique_id=1403274563 instance=ExtResource("4_s45xx")]
+position = Vector2(190, 505)
+
+[node name="RigidBody2D4" parent="." unique_id=1829520521 instance=ExtResource("5_11u0p")]
+position = Vector2(194, 308)

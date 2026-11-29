@@ -1,5 +1,6 @@
 extends Node
 
+signal back_at_counter
 ## The Score and money Counter
 var money = 0.0
 var score = 0
@@ -32,24 +33,28 @@ var unlocked_drinks = [
 	{
 		"name": "Coffee",
 		"image": preload("res://Assets/coffee.png"),
+		"scene_path": "res://Scene/Coffee.tscn",
 		"score": 3,
 		"money": 5.6
 	},
 	{
 		"name": "Latte",
 		"image": preload("res://Assets/latte.png"),
+		"scene_path": "res://Scene/Latte.tscn",
 		"score": 2,
 		"money": 4.8
 	},
 	{
 		"name": "Tea",
 		"image": preload("res://Assets/tea.png"),
+		"scene_path": "res://Scene/Tea.tscn",
 		"score": 1,
 		"money": 3.5
 	}
-	
-	
 ]
+	
+	
+
 ## Randomize to pick which drinks in the array 	
 func _get_random_order():
 	var random_index = randi() % unlocked_drinks.size()
@@ -68,7 +73,8 @@ func to_counter() -> void:
 	counter.process_mode = Node.PROCESS_MODE_INHERIT
 	counter.visible = true
 	counter = null
-
+	back_at_counter.emit()
+	
 func to_kitchen()  -> void:
 	if kitchen != null:
 		return
@@ -88,3 +94,8 @@ func try_serve(order: Dictionary) -> bool:
 	completed_drink = ""
 	return true
 	
+func get_drink(drink_name: String):
+	for d in unlocked_drinks:
+		if d["name"] == drink_name:
+			return d
+	return null
