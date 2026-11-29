@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://l5djh4f0nxjt"]
+
+[ext_resource type="Script" uid="uid://dj7akaiddnh6a" path="res://Scene/coffee_machine.gd" id="1_ig3ep"]
+[ext_resource type="Texture2D" uid="uid://doapdv2sfthgn" path="res://Assets/Red_Rectangle.png" id="1_q2hwp"]
+[ext_resource type="Texture2D" uid="uid://bgpiyhfoutyfl" path="res://Assets/Blue_Rectangle.png" id="2_tsoq0"]
+[ext_resource type="Texture2D" uid="uid://dy0p5200cip7b" path="res://Assets/Green_Rectangle.png" id="3_ig3ep"]
+[ext_resource type="Script" uid="uid://bpaimy8662yyn" path="res://Scene/fillzone.gd" id="5_ig3ep"]
+[ext_resource type="Script" uid="uid://qagsa5vo7het" path="res://Scene/timer_display.gd" id="6_ksixs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ksixs"]
+size = Vector2(495.1919, 1091.3458)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_26uo4"]
+size = Vector2(516.3413, 1076.395)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b1qtt"]
+size = Vector2(493.63696, 1077.6163)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tsoq0"]
+size = Vector2(257.5, 172)
+
+[node name="Coffee_Machine" type="Node2D" unique_id=1370612069]
+position = Vector2(370, 151)
+script = ExtResource("1_ig3ep")
+
+[node name="Make" type="Button" parent="." unique_id=1323168097]
+offset_left = 84.0
+offset_right = 130.0
+offset_bottom = 31.0
+text = "Start"
+
+[node name="Body" type="Node2D" parent="." unique_id=779419599]
+position = Vector2(558, 185)
+rotation = 3.1415927
+
+[node name="Sprite2D" type="Sprite2D" parent="Body" unique_id=301798237]
+position = Vector2(545.93604, -25.96404)
+rotation = 1.5707964
+scale = Vector2(0.75201607, 0.2608816)
+texture = ExtResource("1_q2hwp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body" unique_id=1654780890]
+position = Vector2(544.3799, -25.96405)
+rotation = -1.5707963
+scale = Vector2(0.75201595, 0.26088157)
+shape = SubResource("RectangleShape2D_ksixs")
+
+[node name="Top" type="Node2D" parent="." unique_id=141121719]
+position = Vector2(20, 100)
+
+[node name="Sprite2D" type="Sprite2D" parent="Top" unique_id=1011841212]
+position = Vector2(-6.3599854, -107.26001)
+rotation = 1.5707964
+scale = Vector2(0.23704007, 0.28133336)
+texture = ExtResource("2_tsoq0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Top" unique_id=910089895]
+position = Vector2(-6.359955, -107.26001)
+rotation = -1.5707961
+scale = Vector2(0.23704007, 0.28133336)
+shape = SubResource("RectangleShape2D_ksixs")
+
+[node name="Bottom" type="StaticBody2D" parent="." unique_id=1129133744]
+
+[node name="Sprite2D" type="Sprite2D" parent="Bottom" unique_id=798069250]
+position = Vector2(12.839996, 403.75)
+rotation = 1.5707964
+scale = Vector2(0.041000012, 0.28674072)
+texture = ExtResource("3_ig3ep")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bottom" unique_id=1225845703]
+position = Vector2(13, 404)
+rotation = 1.5707964
+scale = Vector2(0.041000012, 0.28674072)
+shape = SubResource("RectangleShape2D_26uo4")
+
+[node name="Nozzle" type="Node2D" parent="." unique_id=1509417104]
+
+[node name="Sprite2D" type="Sprite2D" parent="Nozzle" unique_id=1346303119]
+position = Vector2(11.000004, 117.00001)
+scale = Vector2(0.044000015, 0.12037038)
+texture = ExtResource("3_ig3ep")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Nozzle" unique_id=1677991752]
+position = Vector2(11, 116.85654)
+scale = Vector2(0.04400001, 0.12037038)
+shape = SubResource("RectangleShape2D_b1qtt")
+
+[node name="Coffee Slot" type="Area2D" parent="." unique_id=730508924]
+
+[node name="Start" type="Button" parent="." unique_id=1780899949]
+offset_left = 97.0
+offset_top = -22.0
+offset_right = 143.0
+offset_bottom = 12.0
+text = "Start
+"
+
+[node name="Fillzone" type="Area2D" parent="." unique_id=1631426438]
+position = Vector2(11, 267)
+script = ExtResource("5_ig3ep")
+
+[node name="EmptyCoffee_Dropoff" type="CollisionShape2D" parent="Fillzone" unique_id=754729504]
+position = Vector2(0, 33)
+shape = SubResource("RectangleShape2D_tsoq0")
+
+[node name="CoffeeFillCooldown" type="Timer" parent="Fillzone" unique_id=240758917]
+
+[node name="TimerDisplay" type="Control" parent="." unique_id=470756148]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -124.0
+offset_right = -73.0
+offset_bottom = 23.0
+size_flags_horizontal = 0
+script = ExtResource("6_ksixs")
+
+[node name="CounterDisplay" type="Label" parent="TimerDisplay" unique_id=699863466]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.39200002
+anchor_top = 0.84800005
+anchor_right = 0.39200002
+anchor_bottom = 0.84800005
+offset_left = -19.992
+offset_top = -11.504002
+offset_right = 20.008
+offset_bottom = 11.495998
+
+[node name="Timer" type="Timer" parent="." unique_id=603907982]
+wait_time = 3.0
+
+[connection signal="pressed" from="Start" to="." method="_on_button_pressed"]
+[connection signal="timeout" from="Fillzone/CoffeeFillCooldown" to="Fillzone" method="_on_coffee_fill_cooldown_timeout"]

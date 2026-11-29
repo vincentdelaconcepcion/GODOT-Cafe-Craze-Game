@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://jgvcqr5dsqb0"]
+
+[ext_resource type="Script" uid="uid://dnc4kaxb6cu86" path="res://Scene/kitchen.gd" id="1_kvkkj"]
+[ext_resource type="PackedScene" uid="uid://b8iiuurgvlkiu" path="res://Scene/Table.tscn" id="2_pxkme"]
+
+[node name="Kitchen" type="Node2D" unique_id=1229063212]
+script = ExtResource("1_kvkkj")
+
+[node name="StaticBody2D" parent="." unique_id=1970668246 instance=ExtResource("2_pxkme")]
+position = Vector2(558, 640)

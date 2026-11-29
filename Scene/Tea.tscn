@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cmxve23sfpi8j"]
+
+[ext_resource type="Script" uid="uid://bvmq6keqsikuf" path="res://Scene/tea.gd" id="1_c8ynd"]
+[ext_resource type="Texture2D" uid="uid://dbmtqsolcmw5a" path="res://Assets/tea.png" id="1_gvv6r"]
+
+[node name="RigidBody2D" type="RigidBody2D" unique_id=1548458685]
+z_index = 5
+script = ExtResource("1_c8ynd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1318348545]
+position = Vector2(7, -38)
+scale = Vector2(0.18513854, 0.18513854)
+texture = ExtResource("1_gvv6r")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1075439348]
+polygon = PackedVector2Array(-57, -30, 56, -30, 63, -27, 70, -20, 71, -13, 70, 0, 67, 6, 61, 12, 50, 15, 42, 15, 39, 20, 32, 26, 17, 34, 1, 37, -16, 34, -30, 28, -41, 18, -48, 7, -54, -7, -57, -18)

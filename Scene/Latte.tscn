@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dxii5n1m2wshc"]
+
+[ext_resource type="Script" uid="uid://qnwpnunuj1dy" path="res://Scene/latte.gd" id="1_4m4ov"]
+[ext_resource type="Texture2D" uid="uid://y3qtrhabv12e" path="res://Assets/latte.png" id="2_yfplj"]
+
+[node name="latte" type="RigidBody2D" unique_id=501562965]
+z_index = 5
+script = ExtResource("1_4m4ov")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1627816337]
+position = Vector2(4.999939, -25)
+scale = Vector2(0.149874, 0.14987399)
+texture = ExtResource("2_yfplj")
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=2007851505]
+position = Vector2(1, -17)
+polygon = PackedVector2Array(-47, -1, 44, -1, 51, 2, 55, 8, 56, 14, 55, 21, 53, 28, 48, 32, 43, 34, 39, 35, 34, 35, 32, 37, 27, 41, 30, 39, 29, 40, 29, 40, 23, 45, 16, 49, 5, 52, -4, 52, -13, 51, -20, 48, -27, 44, -32, 41, -37, 35, -42, 27, -45, 18, -47, 8)

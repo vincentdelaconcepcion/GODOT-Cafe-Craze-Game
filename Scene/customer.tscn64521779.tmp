@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://c65k8cc05fmgu"]
+
+[ext_resource type="Script" uid="uid://b5xesaxcp52sr" path="res://Scripts/customer.gd" id="1_iykhu"]
+[ext_resource type="Texture2D" uid="uid://c3ap801edyk81" path="res://Assets/Happy_Customer.png" id="1_msgom"]
+[ext_resource type="Texture2D" uid="uid://bp050xp7urv1a" path="res://Assets/Customer_Idle.png" id="2_iykhu"]
+[ext_resource type="Texture2D" uid="uid://dxfgf1dk8b87l" path="res://Assets/Thinking_Customer.png" id="3_g5tl6"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ytp0p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_msgom")
+}],
+"loop": true,
+"name": &"Happy",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_iykhu")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_g5tl6")
+}],
+"loop": true,
+"name": &"Thinking",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mhctm"]
+size = Vector2(235, 546)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6kkt0"]
+size = Vector2(191, 126.5)
+
+[node name="Customer" type="CharacterBody2D" unique_id=1213252376]
+position = Vector2(624, 397)
+script = ExtResource("1_iykhu")
+metadata/_edit_vertical_guides_ = [0.0]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1051625630]
+position = Vector2(3.0517578e-05, 9.1552734e-05)
+scale = Vector2(0.237, 0.36333334)
+sprite_frames = SubResource("SpriteFrames_ytp0p")
+animation = &"Happy"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1894401468]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_mhctm")
+one_way_collision = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=946244488]
+position = Vector2(-0.5, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1669180678]
+position = Vector2(0.5, 34)
+shape = SubResource("RectangleShape2D_6kkt0")
+
+[node name="OrderBubble" type="Node2D" parent="." unique_id=1073848913]
+position = Vector2(-276, -167)
+
+[node name="Sprite2D" type="Sprite2D" parent="OrderBubble" unique_id=950802336]
+
+[node name="Label" type="Label" parent="OrderBubble" unique_id=923409537]
+offset_left = -65.0
+offset_top = -79.0
+offset_right = 66.0
+offset_bottom = -20.0
+
+[node name="Customer Patients Bar" type="Node2D" parent="." unique_id=798575487]
+position = Vector2(0, -322)
+
+[node name="ProgressBar" type="ProgressBar" parent="Customer Patients Bar" unique_id=1079406606]
+offset_left = -66.0
+offset_right = 66.0
+offset_bottom = 27.0
+value = 100.0
+metadata/_edit_use_anchors_ = true

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dkt21ksxn2d02"]
+
+[ext_resource type="Script" uid="uid://bf2iv40v4t4jk" path="res://Scene/coffee_empty.gd" id="1_52t3y"]
+[ext_resource type="Texture2D" uid="uid://cggsij2k4gyni" path="res://Assets/coffee_empty.png" id="1_bv5pu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o0rqt"]
+size = Vector2(162, 211.99994)
+
+[node name="Coffee_empty" type="RigidBody2D" unique_id=195128689]
+position = Vector2(336, 208)
+script = ExtResource("1_52t3y")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=630326728]
+scale = Vector2(0.13539043, 0.13539043)
+texture = ExtResource("1_bv5pu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=596983012]
+position = Vector2(0, 12.000015)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_o0rqt")
